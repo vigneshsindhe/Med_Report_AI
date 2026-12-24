@@ -26,6 +26,14 @@ from llm_service import DischargeExplanation, explain_discharge_summary_with_met
 from verifier import inject_simulated_hallucination, verify_explanation
 from fastapi.middleware.cors import CORSMiddleware
 
+
+load_dotenv()
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+
+app = FastAPI(title="MediExplain AI", version="1.0.0")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -36,12 +44,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-load_dotenv()
-
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-STATIC_DIR = os.path.join(BASE_DIR, "static")
-
-app = FastAPI(title="MediExplain AI", version="1.0.0")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
