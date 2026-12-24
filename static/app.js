@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://your-app-name.onrender.com";
+const API_BASE_URL = "https://med-report-ai.onrender.com/";
 const LOCALE = {
   kn: {
     name: "Kannada",
