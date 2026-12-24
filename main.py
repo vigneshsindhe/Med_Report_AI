@@ -24,6 +24,17 @@ from evaluator import (
 from extractor import extract_text_from_file, get_pdf_page_count
 from llm_service import DischargeExplanation, explain_discharge_summary_with_meta
 from verifier import inject_simulated_hallucination, verify_explanation
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://vigneshsindhe.github.io",  # Only origin, no path
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 load_dotenv()
 
