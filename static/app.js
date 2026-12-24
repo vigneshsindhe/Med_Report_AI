@@ -1,3 +1,4 @@
+const API_BASE_URL = "https://your-app-name.onrender.com";
 const LOCALE = {
   kn: {
     name: "Kannada",
@@ -219,7 +220,7 @@ loginForm.addEventListener("submit", async (e) => {
   loginSubmitBtn.disabled = true;
 
   try {
-    const res = await fetch("/api/auth/login", {
+    const res = await fetch("${API_BASE_URL}/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -246,7 +247,7 @@ loginForm.addEventListener("submit", async (e) => {
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   try {
-    await fetch("/api/auth/logout", {
+    await fetch("${API_BASE_URL}/api/auth/logout", {
       method: "POST",
       headers: authHeaders(),
     });
@@ -264,7 +265,7 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 async function restoreSession() {
   if (!state.token) return;
   try {
-    const res = await fetch("/api/auth/me", { headers: authHeaders() });
+    const res = await fetch("${API_BASE_URL}/api/auth/me", { headers: authHeaders() });
     if (!res.ok) {
       sessionStorage.removeItem("mediexplain_token");
       state.token = null;
@@ -459,7 +460,7 @@ async function handleSelectedFile(file) {
     try {
       const formData = new FormData();
       formData.append("file", file);
-      const res = await fetch("/api/inspect-file", {
+      const res = await fetch("${API_BASE_URL}/api/inspect-file", {
         method: "POST",
         headers: authHeaders(),
         body: formData,
@@ -522,7 +523,7 @@ explainBtn.addEventListener("click", async () => {
       formData.append("simulate_hallucination", simulateHallucination.checked ? "true" : "false");
     }
 
-    const response = await fetch("/api/explain", {
+    const response = await fetch("${API_BASE_URL}/api/explain", {
       method: "POST",
       headers: authHeaders(),
       body: formData,
@@ -1006,7 +1007,7 @@ document.getElementById("auditSearchInput").addEventListener("input", (e) => {
 
 async function submitDoctorSignoff(status) {
   const notes = document.getElementById("docSignoffNotes").value.trim();
-  const res = await fetch("/api/doctor/signoff", {
+  const res = await fetch("${API_BASE_URL}/api/doctor/signoff", {
     method: "POST",
     headers: authHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({ status, notes }),
@@ -1064,7 +1065,7 @@ function renderCurrentRunMetrics(ev) {
 async function loadSessionMetrics() {
   if (!state.token || !state.user || state.user.role !== "doctor") return;
   try {
-    const res = await fetch("/api/doctor/metrics", { headers: authHeaders() });
+    const res = await fetch("${API_BASE_URL}/api/doctor/metrics", { headers: authHeaders() });
     if (!res.ok) return;
     const summary = await res.json();
     document.getElementById("sessionEvalSummaryText").textContent =
@@ -1109,7 +1110,7 @@ document.getElementById("runBenchmarkBtn").addEventListener("click", async () =>
   btn.disabled = true;
   btn.textContent = "Running...";
   try {
-    const res = await fetch("/api/doctor/run-benchmark", {
+    const res = await fetch("${API_BASE_URL}/api/doctor/run-benchmark", {
       method: "POST",
       headers: authHeaders(),
     });
@@ -1196,7 +1197,7 @@ playPauseBtn.addEventListener("click", async () => {
   if (state.audioLoadedForKey !== cacheKey) {
     playPauseBtn.disabled = true;
     try {
-      const res = await fetch("/api/tts", {
+      const res = await fetch("${API_BASE_URL}/api/tts", {
         method: "POST",
         headers: authHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({ text: combinedText, language: lang }),
